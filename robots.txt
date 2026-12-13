@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chachabrow.github.io/sitemap.xml

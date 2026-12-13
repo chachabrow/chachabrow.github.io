@@ -18,7 +18,7 @@ html,body{background:var(--bg);color:var(--ink)}
 body{font-family:'PreQ',sans-serif;font-weight:300;min-height:100svh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
-header img{height:22px;display:block}
+header img{height:30px;display:block}
 header .x{font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.08em;text-decoration:none;color:var(--w)}
 .bar{height:2px;background:var(--line)}
 .bar i{display:block;height:100%;width:0;background:var(--w);transition:width .5s cubic-bezier(.2,.7,.2,1)}
@@ -72,7 +72,7 @@ details p{margin-top:6px}
 </head>
 <body>
 <header>
-  <a href="https://chachabrow.github.io/"><img src="logo-t-A.png" alt="CHACHA BROW"></a>
+  <a href="https://chachabrow.github.io/"><img src="logo-n-A.png" alt="CHACHA BROW"></a>
   <a class="x" href="https://chachabrow.github.io/">CLOSE</a>
 </header>
 <div class="bar"><i id="bar"></i></div>
@@ -90,10 +90,10 @@ details p{margin-top:6px}
     <h2>어떤 시술이 궁금하세요?</h2>
     <p class="sub">여러 개 고르셔도 돼요.</p>
     <div class="opts multi">
-      <button class="opt" type="button">맨즈 눈썹 · 애교살</button>
-      <button class="opt" type="button">반영구</button>
-      <button class="opt" type="button">차차래쉬</button>
-      <button class="opt" type="button">색소침착케어</button>
+      <button class="opt" type="button"><span>맨즈 눈썹 · 애교살</span></button>
+      <button class="opt" type="button"><span>반영구</span></button>
+      <button class="opt" type="button"><span>차차래쉬</span></button>
+      <button class="opt" type="button"><span>색소침착케어</span></button>
     </div>
   </section>
 
@@ -102,9 +102,9 @@ details p{margin-top:6px}
     <h2>전에 비슷한 시술을<br>받아 보셨어요?</h2>
     <p class="sub">남아 있는 색이 있으면 디자인이 달라질 수 있어요.</p>
     <div class="opts">
-      <button class="opt" type="button">처음이에요</button>
-      <button class="opt" type="button">받은 적 있어요<small>지금도 색이 남아 있어요</small></button>
-      <button class="opt" type="button">받은 적 있어요<small>지금은 거의 안 보여요</small></button>
+      <button class="opt" type="button"><span>처음이에요</span></button>
+      <button class="opt" type="button"><span>받은 적 있어요<small>지금도 색이 남아 있어요</small></span></button>
+      <button class="opt" type="button"><span>받은 적 있어요<small>지금은 거의 안 보여요</small></span></button>
     </div>
   </section>
 
@@ -113,9 +113,9 @@ details p{margin-top:6px}
     <h2>어떤 느낌을 원하세요?</h2>
     <p class="sub">정확한 기법은 당일 실제 눈매를 보고 추천드려요.</p>
     <div class="opts">
-      <button class="opt" type="button">티 안 나게 자연스럽게</button>
-      <button class="opt" type="button">또렷하고 정돈된 느낌</button>
-      <button class="opt" type="button">아직 모르겠어요<small>상담받고 정할게요</small></button>
+      <button class="opt" type="button"><span>티 안 나게 자연스럽게</span></button>
+      <button class="opt" type="button"><span>또렷하고 정돈된 느낌</span></button>
+      <button class="opt" type="button"><span>아직 모르겠어요<small>상담받고 정할게요</small></span></button>
     </div>
   </section>
 
@@ -124,9 +124,9 @@ details p{margin-top:6px}
     <h2>언제 오기 편하세요?</h2>
     <p class="sub">월~일 11:00 – 20:30 · 격주 일요일 휴무</p>
     <div class="opts">
-      <button class="opt" type="button">평일</button>
-      <button class="opt" type="button">주말</button>
-      <button class="opt" type="button">상관없어요</button>
+      <button class="opt" type="button"><span>평일</span></button>
+      <button class="opt" type="button"><span>주말</span></button>
+      <button class="opt" type="button"><span>상관없어요</span></button>
     </div>
   </section>
 
@@ -200,7 +200,7 @@ details p{margin-top:6px}
   });
   function collect(){
     steps.forEach(s=>{const k=s.dataset.key;if(!k||!s.querySelector('.opts'))return;
-      ans[k]=[...s.querySelectorAll('.opt.sel')].map(o=>o.firstChild.textContent.trim()+(o.querySelector('small')?' ('+o.querySelector('small').textContent+')':'')).join(', ')});
+      ans[k]=[...s.querySelectorAll('.opt.sel')].map(o=>o.querySelector('span').firstChild.textContent.trim()+(o.querySelector('small')?' ('+o.querySelector('small').textContent+')':'')).join(', ')});
     ans['이름']=document.getElementById('nm').value.trim();
     ans['연락처']=document.getElementById('ph').value.trim();
     ans['남긴 말']=document.getElementById('memo').value.trim();

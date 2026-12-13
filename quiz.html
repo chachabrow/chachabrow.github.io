@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>상담 신청 | 차차브로우 CHACHA BROW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1880307826496051');fbq('track','PageView');</script>
+<style>
+@font-face{font-family:'KoPubQ';src:url(q-KoPubBatang-Light.woff2)}
+@font-face{font-family:'PreQ';src:url(q-Pretendard-Light.woff2);font-weight:300}
+@font-face{font-family:'PreQ';src:url(q-Pretendard-SemiBold.woff2);font-weight:600}
+:root{--w:#4A1525;--bg:#FDFAF9;--ink:#141012;--line:#e7dcdc;--soft:#f4ecec}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:'PreQ',sans-serif;font-weight:300;min-height:100svh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
+header img{height:22px;display:block}
+header .x{font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.08em;text-decoration:none;color:var(--w)}
+.bar{height:2px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--w);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+main{flex:1;width:100%;max-width:520px;margin:0 auto;padding:40px 24px 120px;position:relative}
+.step{display:none}
+.step.on{display:block;animation:in .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.no{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:var(--w);margin-bottom:14px}
+h1,h2{font-family:'KoPubQ',serif;font-weight:400;line-height:1.45;letter-spacing:-.01em}
+h1{font-size:30px}
+h2{font-size:25px;margin-bottom:10px}
+.sub{font-size:14.5px;line-height:1.7;color:#5b5054;margin-bottom:28px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:2px;padding:18px 18px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.opt small{display:block;font-size:12.5px;color:#8a7e82;margin-top:4px}
+.opt::after{content:'';flex:none;width:18px;height:18px;border:1px solid #cbbcbf;border-radius:50%;transition:all .2s}
+.opt:hover{border-color:var(--w)}
+.opt.sel{background:var(--w);border-color:var(--w);color:#fff}
+.opt.sel small{color:#e9d6da}
+.opt.sel::after{border-color:#fff;background:radial-gradient(circle,#fff 0 4px,transparent 5px)}
+.multi .opt::after{border-radius:2px}
+.multi .opt.sel::after{background:#fff;box-shadow:inset 0 0 0 4px var(--w)}
+.field{display:block;margin-bottom:18px}
+.field span{display:block;font-size:13px;color:#5b5054;margin-bottom:8px}
+.field input,.field textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:2px;padding:15px 14px;outline:none;transition:border-color .2s}
+.field textarea{min-height:96px;resize:vertical;line-height:1.6}
+.field input:focus,.field textarea:focus{border-color:var(--w)}
+.photo{display:flex;align-items:center;gap:14px;border:1px dashed #cbbcbf;background:#fff;padding:18px;cursor:pointer;font-size:15px}
+.photo b{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:400;color:var(--w);line-height:1}
+.photo input{display:none}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.65;color:#5b5054;margin:8px 0 6px;cursor:pointer}
+.agree input{accent-color:var(--w);width:18px;height:18px;margin-top:1px;flex:none}
+details{font-size:12.5px;line-height:1.7;color:#6e6266;margin:0 0 6px 28px}
+details summary{cursor:pointer;color:var(--w);list-style:none}
+details p{margin-top:6px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:26px 24px calc(18px + env(safe-area-inset-bottom))}
+.nav .in{max-width:520px;margin:0 auto;display:flex;gap:10px}
+.btn{flex:1;font:inherit;font-weight:600;font-size:16px;letter-spacing:.02em;padding:17px;border-radius:2px;border:1px solid var(--w);background:var(--w);color:#fff;cursor:pointer;transition:opacity .2s}
+.btn:disabled{opacity:.28;cursor:default}
+.btn.ghost{flex:0 0 76px;background:transparent;color:var(--w);font-weight:300}
+.intro .lead{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:.24em;color:var(--w);margin-bottom:22px}
+.intro .meta{display:flex;gap:18px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:#5b5054}
+.intro .meta b{display:block;font-family:'KoPubQ',serif;font-weight:400;font-size:20px;color:var(--ink);margin-bottom:4px}
+.done{text-align:center;padding-top:30px}
+.done .mark{width:62px;height:62px;border:1px solid var(--w);border-radius:50%;margin:0 auto 26px;display:grid;place-items:center;color:var(--w);font-family:'Cormorant Garamond',serif;font-size:28px}
+.done .k{display:inline-block;margin-top:26px;background:#FEE500;color:#191600;text-decoration:none;font-weight:600;padding:15px 26px;border-radius:2px;font-size:15px}
+.note{font-size:11.5px;color:#a3979b;text-align:center;margin-top:34px}
+:focus-visible{outline:2px solid var(--w);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.step.on{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://chachabrow.github.io/"><img src="logo-t-A.png" alt="CHACHA BROW"></a>
+  <a class="x" href="https://chachabrow.github.io/">CLOSE</a>
+</header>
+<div class="bar"><i id="bar"></i></div>
+
+<main>
+  <section class="step intro on" data-step="0">
+    <p class="lead">CONSULTATION</p>
+    <h1>1:1 디자인 상담 신청</h1>
+    <p class="sub" style="margin-top:14px">몇 가지만 미리 알려 주시면<br>상담 때 더 정확하게 안내드릴 수 있어요.</p>
+    <div class="meta"><div><b>1분</b>소요 시간</div><div><b>5문항</b>질문 수</div><div><b>카톡</b>답변 방법</div></div>
+  </section>
+
+  <section class="step" data-step="1" data-key="시술">
+    <p class="no">Question 01</p>
+    <h2>어떤 시술이 궁금하세요?</h2>
+    <p class="sub">여러 개 고르셔도 돼요.</p>
+    <div class="opts multi">
+      <button class="opt" type="button">맨즈 눈썹 · 애교살</button>
+      <button class="opt" type="button">반영구</button>
+      <button class="opt" type="button">차차래쉬</button>
+      <button class="opt" type="button">색소침착케어</button>
+    </div>
+  </section>
+
+  <section class="step" data-step="2" data-key="이전 시술">
+    <p class="no">Question 02</p>
+    <h2>전에 비슷한 시술을<br>받아 보셨어요?</h2>
+    <p class="sub">남아 있는 색이 있으면 디자인이 달라질 수 있어요.</p>
+    <div class="opts">
+      <button class="opt" type="button">처음이에요</button>
+      <button class="opt" type="button">받은 적 있어요<small>지금도 색이 남아 있어요</small></button>
+      <button class="opt" type="button">받은 적 있어요<small>지금은 거의 안 보여요</small></button>
+    </div>
+  </section>
+
+  <section class="step" data-step="3" data-key="원하는 느낌">
+    <p class="no">Question 03</p>
+    <h2>어떤 느낌을 원하세요?</h2>
+    <p class="sub">정확한 기법은 당일 실제 눈매를 보고 추천드려요.</p>
+    <div class="opts">
+      <button class="opt" type="button">티 안 나게 자연스럽게</button>
+      <button class="opt" type="button">또렷하고 정돈된 느낌</button>
+      <button class="opt" type="button">아직 모르겠어요<small>상담받고 정할게요</small></button>
+    </div>
+  </section>
+
+  <section class="step" data-step="4" data-key="희망 시간">
+    <p class="no">Question 04</p>
+    <h2>언제 오기 편하세요?</h2>
+    <p class="sub">월~일 11:00 – 20:30 · 격주 일요일 휴무</p>
+    <div class="opts">
+      <button class="opt" type="button">평일</button>
+      <button class="opt" type="button">주말</button>
+      <button class="opt" type="button">상관없어요</button>
+    </div>
+  </section>
+
+  <section class="step" data-step="5" data-key="사진">
+    <p class="no">Question 05</p>
+    <h2>지금 모습 사진이 있으면<br>올려 주세요</h2>
+    <p class="sub">눈썹이나 눈매가 잘 보이는 정면 사진이면 좋아요.<br>없으면 그냥 넘어가셔도 돼요.</p>
+    <label class="photo"><b>+</b><span id="pname">사진 고르기 (선택)</span><input type="file" accept="image/*" id="pfile"></label>
+  </section>
+
+  <section class="step" data-step="6" data-key="연락처">
+    <p class="no">Last</p>
+    <h2>연락받으실 정보를<br>알려 주세요</h2>
+    <p class="sub">확인 후 카카오톡이나 문자로 연락드려요.</p>
+    <label class="field"><span>이름</span><input id="nm" autocomplete="name" placeholder="홍길동"></label>
+    <label class="field"><span>연락처</span><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></label>
+    <label class="field"><span>더 남기실 말 (선택)</span><textarea id="memo" placeholder="궁금한 점을 편하게 적어 주세요"></textarea></label>
+    <label class="agree"><input type="checkbox" id="ag"><span>개인정보 수집·이용에 동의합니다. (필수)</span></label>
+    <details><summary>내용 보기</summary><p>수집 항목: 이름, 연락처, 상담 답변, 사진(선택)<br>이용 목적: 상담 안내 및 예약 연락<br>보관 기간: 상담 완료 후 ○개월 뒤 파기<br>동의를 거부하실 수 있으며, 거부 시 상담 신청이 제한됩니다.</p></details>
+  </section>
+
+  <section class="step done" data-step="7">
+    <div class="mark">✓</div>
+    <h2>상담 신청이 접수됐어요</h2>
+    <p class="sub">확인 후 빠르게 연락드릴게요.<br>급하시면 카카오톡으로 바로 말씀 주세요.</p>
+    <a class="k" href="https://pf.kakao.com/_xmNxlxfs/chat" target="_blank" rel="noopener">카카오톡으로 바로 문의</a>
+    <p class="note">시안 · 질문 내용은 사장님 상담 질문을 받은 뒤 바꿔요</p>
+  </section>
+</main>
+
+<div class="nav"><div class="in">
+  <button class="btn ghost" id="back" type="button">이전</button>
+  <button class="btn" id="next" type="button">시작하기</button>
+</div></div>
+
+<script>
+(()=>{
+  const steps=[...document.querySelectorAll('.step')],last=6,bar=document.getElementById('bar'),
+        next=document.getElementById('next'),back=document.getElementById('back'),ans={};
+  let i=0;
+  const src=(()=>{try{return sessionStorage.getItem('cc_src')||new URLSearchParams(location.search).get('utm_source')||''}catch(e){return ''}})();
+  function valid(){
+    const s=steps[i];
+    if(s.querySelector('.opts'))return !!s.querySelector('.opt.sel');
+    if(i===last)return document.getElementById('nm').value.trim()&&document.getElementById('ph').value.replace(/\D/g,'').length>=9&&document.getElementById('ag').checked;
+    return true;
+  }
+  function render(){
+    steps.forEach((s,k)=>s.classList.toggle('on',k===i));
+    bar.style.width=Math.min(i/last,1)*100+'%';
+    back.style.display=(i===0||i===7)?'none':'';
+    document.querySelector('.nav').style.display=i===7?'none':'';
+    next.textContent=i===0?'시작하기':i===last?'상담 신청하기':i===5&&!document.getElementById('pfile').files.length?'건너뛰기':'다음';
+    next.disabled=!valid();
+    window.scrollTo({top:0});
+  }
+  document.querySelectorAll('.opts').forEach(g=>{
+    const multi=g.classList.contains('multi');
+    g.addEventListener('click',e=>{
+      const b=e.target.closest('.opt');if(!b)return;
+      if(multi)b.classList.toggle('sel');
+      else{g.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel')}
+      next.disabled=!valid();
+      if(!multi)setTimeout(()=>{if(valid()&&steps[i].contains(b))go(1)},280);
+    });
+  });
+  ['nm','ph','ag','memo'].forEach(id=>document.getElementById(id).addEventListener('input',()=>next.disabled=!valid()));
+  document.getElementById('ag').addEventListener('change',()=>next.disabled=!valid());
+  document.getElementById('pfile').addEventListener('change',e=>{
+    const f=e.target.files[0];document.getElementById('pname').textContent=f?f.name:'사진 고르기 (선택)';render();
+  });
+  function collect(){
+    steps.forEach(s=>{const k=s.dataset.key;if(!k||!s.querySelector('.opts'))return;
+      ans[k]=[...s.querySelectorAll('.opt.sel')].map(o=>o.firstChild.textContent.trim()+(o.querySelector('small')?' ('+o.querySelector('small').textContent+')':'')).join(', ')});
+    ans['이름']=document.getElementById('nm').value.trim();
+    ans['연락처']=document.getElementById('ph').value.trim();
+    ans['남긴 말']=document.getElementById('memo').value.trim();
+    ans['유입']=src;
+    return ans;
+  }
+  function go(d){
+    if(d>0&&!valid())return;
+    if(d>0&&i===last){
+      const a=collect();
+      // 상담 신청 완료 → 메타 픽셀 Lead
+      if(window.fbq)fbq('track','Lead',{content_name:'상담 신청 퀴즈',content_category:a['시술']||''});
+      // TODO: 신청 내용 저장·알림(godnessseo1@gmail.com) 연결
+      i=7;render();return;
+    }
+    i=Math.max(0,Math.min(last,i+d));render();
+  }
+  next.addEventListener('click',()=>go(1));
+  back.addEventListener('click',()=>go(-1));
+  render();
+})();
+</script>
+</body>
+</html>

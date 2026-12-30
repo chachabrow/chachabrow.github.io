@@ -82,23 +82,61 @@ details p{margin-top:6px}
     <p class="lead">CONSULTATION</p>
     <h1>1:1 디자인 상담 신청</h1>
     <p class="sub" style="margin-top:14px">몇 가지만 미리 알려 주시면<br>상담 때 더 정확하게 안내드릴 수 있어요.</p>
-    <div class="meta"><div><b>1분</b>소요 시간</div><div><b>5문항</b>질문 수</div><div><b>카톡</b>답변 방법</div></div>
+    <div class="meta"><div><b>1분</b>소요 시간</div><div><b>체크만</b>답변 방식</div><div><b>카톡</b>답변 방법</div></div>
   </section>
 
   <section class="step" data-step="1" data-key="시술">
-    <p class="no">Question 01</p>
+    <p class="no">Question</p>
     <h2>어떤 시술이 궁금하세요?</h2>
     <p class="sub">여러 개 고르셔도 돼요.</p>
-    <div class="opts multi">
-      <button class="opt" type="button"><span>맨즈 눈썹 · 애교살</span></button>
-      <button class="opt" type="button"><span>반영구</span></button>
+    <div class="opts multi" id="qMenu">
+      <button class="opt" type="button" data-t="brow lash"><span>맨즈 눈썹 · 애교살</span></button>
+      <button class="opt" type="button" data-t="pmu"><span>반영구</span></button>
       <button class="opt" type="button"><span>차차래쉬</span></button>
       <button class="opt" type="button"><span>색소침착케어</span></button>
     </div>
   </section>
 
+  <section class="step" data-step="1b" data-key="반영구 부위" data-if="pmu">
+    <p class="no">Question</p>
+    <h2>반영구는<br>어느 부위가 궁금하세요?</h2>
+    <p class="sub">여러 개 고르셔도 돼요.</p>
+    <div class="opts multi" id="qPart">
+      <button class="opt" type="button" data-t="brow"><span>눈썹</span></button>
+      <button class="opt" type="button" data-t="aegyo"><span>애교살</span></button>
+      <button class="opt" type="button"><span>아이라인</span></button>
+      <button class="opt" type="button"><span>입술</span></button>
+    </div>
+  </section>
+
+  <section class="step" data-step="1c" data-key="눈썹 궁금한 점" data-if="brow">
+    <p class="no">Question</p>
+    <h2>눈썹 반영구,<br>어떤 게 제일 궁금하세요?</h2>
+    <p class="sub">고르신 내용은 상담 때 먼저 알려 드려요. 여러 개 고르셔도 돼요.</p>
+    <div class="opts multi">
+      <button class="opt" type="button"><span>다운타임이 며칠 정도인지</span></button>
+      <button class="opt" type="button"><span>제 얼굴형·이미지에 맞는 디자인</span></button>
+      <button class="opt" type="button"><span>기존 눈썹문신 잔흔이 있어도 되는지</span></button>
+      <button class="opt" type="button"><span>아픈 정도와 유지기간</span></button>
+      <button class="opt" type="button"><span>남자 눈썹도 티 없이 자연스러운지</span></button>
+    </div>
+  </section>
+
+  <section class="step" data-step="1d" data-key="애교살 궁금한 점" data-if="aegyo">
+    <p class="no">Question</p>
+    <h2>애교살 반영구,<br>어떤 게 제일 궁금하세요?</h2>
+    <p class="sub">고르신 내용은 상담 때 먼저 알려 드려요. 여러 개 고르셔도 돼요.</p>
+    <div class="opts multi">
+      <button class="opt" type="button"><span>애교살이 아예 없어도 되는지</span></button>
+      <button class="opt" type="button"><span>화장 안 한 민낯에서도 자연스러운지</span></button>
+      <button class="opt" type="button"><span>시간이 지나도 부작용은 없는지</span></button>
+      <button class="opt" type="button"><span>바로 일상생활이 되는지 · 유지기간</span></button>
+      <button class="opt" type="button"><span>운동과 화장은 언제부터 되는지</span></button>
+    </div>
+  </section>
+
   <section class="step" data-step="2" data-key="이전 시술">
-    <p class="no">Question 02</p>
+    <p class="no">Question</p>
     <h2>전에 비슷한 시술을<br>받아 보셨어요?</h2>
     <p class="sub">남아 있는 색이 있으면 디자인이 달라질 수 있어요.</p>
     <div class="opts">
@@ -109,11 +147,11 @@ details p{margin-top:6px}
   </section>
 
   <section class="step" data-step="3" data-key="원하는 느낌">
-    <p class="no">Question 03</p>
+    <p class="no">Question</p>
     <h2>어떤 느낌을 원하세요?</h2>
     <p class="sub">정확한 기법은 당일 실제 눈매를 보고 추천드려요.</p>
     <div class="opts">
-      <button class="opt" type="button"><span>티 안 나게 자연스럽게</span></button>
+      <button class="opt" type="button"><span>자연스럽게</span></button>
       <button class="opt" type="button"><span>또렷하고 정돈된 느낌</span></button>
       <button class="opt" type="button"><span>아직 모르겠어요<small>상담받고 정할게요</small></span></button>
     </div>
@@ -153,7 +191,7 @@ details p{margin-top:6px}
     <h2>상담 신청이 접수됐어요</h2>
     <p class="sub">확인 후 빠르게 연락드릴게요.<br>급하시면 카카오톡으로 바로 말씀 주세요.</p>
     <a class="k" href="https://pf.kakao.com/_xmNxlxfs/chat" target="_blank" rel="noopener">카카오톡으로 바로 문의</a>
-    <p class="note">시안 · 질문 내용은 사장님 상담 질문을 받은 뒤 바꿔요</p>
+    
   </section>
 </main>
 
@@ -164,9 +202,13 @@ details p{margin-top:6px}
 
 <script>
 (()=>{
-  const steps=[...document.querySelectorAll('.step')],last=6,bar=document.getElementById('bar'),
+  const all=[...document.querySelectorAll('.step')],steps=all,bar=document.getElementById('bar'),
         next=document.getElementById('next'),back=document.getElementById('back'),ans={};
   let i=0;
+  const LAST=all.findIndex(x=>x.dataset.key==='연락처'),DONE=all.length-1;let last=LAST;
+  const tags=()=>{const t=new Set();document.querySelectorAll('#qMenu .opt.sel,#qPart .opt.sel').forEach(o=>(o.dataset.t||'').split(' ').filter(Boolean).forEach(x=>t.add(x)));if(document.querySelector('#qMenu .opt.sel[data-t~="lash"]'))t.add('aegyo');return t};
+  const shown=k=>{const c=all[k].dataset.if;return !c||tags().has(c)};
+  const vis=()=>all.map((x,k)=>k).filter(k=>k>0&&k<=LAST&&shown(k));
   const src=(()=>{try{return sessionStorage.getItem('cc_src')||new URLSearchParams(location.search).get('utm_source')||''}catch(e){return ''}})();
   function valid(){
     const s=steps[i];
@@ -176,10 +218,11 @@ details p{margin-top:6px}
   }
   function render(){
     steps.forEach((s,k)=>s.classList.toggle('on',k===i));
-    bar.style.width=Math.min(i/last,1)*100+'%';
-    back.style.display=(i===0||i===7)?'none':'';
-    document.querySelector('.nav').style.display=i===7?'none':'';
-    next.textContent=i===0?'시작하기':i===last?'상담 신청하기':i===5&&!document.getElementById('pfile').files.length?'건너뛰기':'다음';
+    const v=vis(),pos=v.indexOf(i);bar.style.width=(i>=DONE?100:Math.max(0,pos+1)/(v.length)*100*(i>0?1:0))+'%';
+    all.forEach(x=>{const n=x.querySelector('.no');if(n&&n.textContent!=='Last'){const q=v.indexOf(all.indexOf(x));if(q>=0)n.textContent='Question '+String(q+1).padStart(2,'0')}});
+    back.style.display=(i===0||i===DONE)?'none':'';
+    document.querySelector('.nav').style.display=i===DONE?'none':'';
+    next.textContent=i===0?'시작하기':i===last?'상담 신청하기':all[i].dataset.key==='사진'&&!document.getElementById('pfile').files.length?'건너뛰기':'다음';
     next.disabled=!valid();
     window.scrollTo({top:0});
   }
@@ -199,7 +242,7 @@ details p{margin-top:6px}
     const f=e.target.files[0];document.getElementById('pname').textContent=f?f.name:'사진 고르기 (선택)';render();
   });
   function collect(){
-    steps.forEach(s=>{const k=s.dataset.key;if(!k||!s.querySelector('.opts'))return;
+    all.forEach((s,k2)=>{const k=s.dataset.key;if(!k||!s.querySelector('.opts')||!shown(k2))return;
       ans[k]=[...s.querySelectorAll('.opt.sel')].map(o=>o.querySelector('span').firstChild.textContent.trim()+(o.querySelector('small')?' ('+o.querySelector('small').textContent+')':'')).join(', ')});
     ans['이름']=document.getElementById('nm').value.trim();
     ans['연락처']=document.getElementById('ph').value.trim();
@@ -214,9 +257,12 @@ details p{margin-top:6px}
       // 상담 신청 완료 → 메타 픽셀 Lead
       if(window.fbq)fbq('track','Lead',{content_name:'상담 신청 퀴즈',content_category:a['시술']||''});
       // TODO: 신청 내용 저장·알림(godnessseo1@gmail.com) 연결
-      i=7;render();return;
+      i=DONE;render();return;
     }
-    i=Math.max(0,Math.min(last,i+d));render();
+    if(i===0&&d>0){i=vis()[0];render();return}
+    const v=vis();let p=v.indexOf(i);if(p<0)p=0;
+    if(d<0&&p===0){i=0;render();return}
+    i=v[Math.max(0,Math.min(v.length-1,p+d))];render();
   }
   next.addEventListener('click',()=>go(1));
   back.addEventListener('click',()=>go(-1));

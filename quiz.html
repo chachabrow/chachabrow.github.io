@@ -160,7 +160,7 @@ details p{margin-top:6px}
     </div>
   </section>
 
-  <section class="step" data-step="2" data-key="이전 시술" data-hide="pigonly">
+  <section class="step" data-step="2" data-key="이전 시술" data-hide="pigonly" data-ctx="이전">
     <p class="no">Question</p>
     <h2>전에 비슷한 시술을<br>받아 보셨어요?</h2>
     <p class="sub">남아 있는 색이 있으면 디자인이 달라질 수 있어요.</p>
@@ -171,7 +171,7 @@ details p{margin-top:6px}
     </div>
   </section>
 
-  <section class="step" data-step="3" data-key="원하는 느낌" data-hide="pigonly">
+  <section class="step" data-step="3" data-key="원하는 느낌" data-hide="pigonly" data-ctx="느낌">
     <p class="no">Question</p>
     <h2>어떤 느낌을 원하세요?</h2>
     <p class="sub">정확한 기법은 당일 실제 눈매를 보고 추천드려요.</p>
@@ -242,7 +242,12 @@ details p{margin-top:6px}
     if(i===last)return document.getElementById('nm').value.trim()&&document.getElementById('ph').value.replace(/\D/g,'').length>=9&&document.getElementById('ag').checked;
     return true;
   }
+  function ctx(){const n=[...document.querySelectorAll('#qMenu .opt.sel')].filter(o=>!/\bpig\b/.test(o.dataset.t||'')).map(o=>o.querySelector('span').firstChild.textContent.trim());
+    const mix=document.querySelector('#qMenu .opt.sel[data-t~="pig"]')&&n.length;
+    all.forEach(s=>{const c=s.dataset.ctx;if(!c)return;const h=s.querySelector('h2');if(!h.dataset.base)h.dataset.base=h.innerHTML;
+      const w=n.join(' · '),z=w.charCodeAt(w.length-1),j=(z>=0xAC00&&z<=0xD7A3&&(z-0xAC00)%28)?'은':'는';h.innerHTML=mix?(c==='이전'?w+j+' 전에<br>받아 보셨어요?':w+j+'<br>어떤 느낌을 원하세요?'):h.dataset.base})}
   function render(){
+    ctx();
     steps.forEach((s,k)=>s.classList.toggle('on',k===i));
     const v=vis(),pos=v.indexOf(i);bar.style.width=(i>=DONE?100:Math.max(0,pos+1)/(v.length)*100*(i>0?1:0))+'%';
     all.forEach(x=>{const n=x.querySelector('.no');if(n&&n.textContent!=='Last'){const q=v.indexOf(all.indexOf(x));if(q>=0)n.textContent='Question '+String(q+1).padStart(2,'0')}});

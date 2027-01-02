@@ -93,7 +93,7 @@ details p{margin-top:6px}
       <button class="opt" type="button" data-t="brow lash"><span>맨즈 눈썹 · 애교살</span></button>
       <button class="opt" type="button" data-t="pmu"><span>반영구</span></button>
       <button class="opt" type="button"><span>차차래쉬</span></button>
-      <button class="opt" type="button"><span>색소침착케어</span></button>
+      <button class="opt" type="button" data-t="pig"><span>색소침착케어</span></button>
     </div>
   </section>
 
@@ -135,7 +135,32 @@ details p{margin-top:6px}
     </div>
   </section>
 
-  <section class="step" data-step="2" data-key="이전 시술">
+  <section class="step" data-step="1e" data-key="색소침착 궁금한 점" data-if="pig">
+    <p class="no">Question</p>
+    <h2>색소침착 케어,<br>어떤 게 제일 궁금하세요?</h2>
+    <p class="sub">고르신 내용은 상담 때 먼저 알려 드려요. 여러 개 고르셔도 돼요.</p>
+    <div class="opts multi">
+      <button class="opt" type="button"><span>색소침착이 심해도 개선되는지</span></button>
+      <button class="opt" type="button"><span>타고난 건지, 생긴 건지</span></button>
+      <button class="opt" type="button"><span>한 번만 받아도 효과가 있는지</span></button>
+      <button class="opt" type="button"><span>받은 뒤 일상생활과 홈케어</span></button>
+      <button class="opt" type="button"><span>통증과 부작용은 없는지</span></button>
+    </div>
+  </section>
+
+  <section class="step" data-step="1f" data-key="색소침착 이전 케어" data-if="pig">
+    <p class="no">Question</p>
+    <h2>다른 곳에서 색소침착 케어를<br>받아 보셨어요?</h2>
+    <p class="sub">효과를 못 보셨다면 그 이유부터 같이 봐 드려요.</p>
+    <div class="opts">
+      <button class="opt" type="button"><span>처음이에요</span></button>
+      <button class="opt" type="button"><span>받아 봤는데 효과가 없었어요</span></button>
+      <button class="opt" type="button"><span>좋아졌다가 다시 어두워졌어요</span></button>
+      <button class="opt" type="button"><span>효과는 봤는데 더 밝아지고 싶어요</span></button>
+    </div>
+  </section>
+
+  <section class="step" data-step="2" data-key="이전 시술" data-hide="pigonly">
     <p class="no">Question</p>
     <h2>전에 비슷한 시술을<br>받아 보셨어요?</h2>
     <p class="sub">남아 있는 색이 있으면 디자인이 달라질 수 있어요.</p>
@@ -146,7 +171,7 @@ details p{margin-top:6px}
     </div>
   </section>
 
-  <section class="step" data-step="3" data-key="원하는 느낌">
+  <section class="step" data-step="3" data-key="원하는 느낌" data-hide="pigonly">
     <p class="no">Question</p>
     <h2>어떤 느낌을 원하세요?</h2>
     <p class="sub">정확한 기법은 당일 실제 눈매를 보고 추천드려요.</p>
@@ -207,7 +232,8 @@ details p{margin-top:6px}
   let i=0;
   const LAST=all.findIndex(x=>x.dataset.key==='연락처'),DONE=all.length-1;let last=LAST;
   const tags=()=>{const t=new Set();document.querySelectorAll('#qMenu .opt.sel,#qPart .opt.sel').forEach(o=>(o.dataset.t||'').split(' ').filter(Boolean).forEach(x=>t.add(x)));if(document.querySelector('#qMenu .opt.sel[data-t~="lash"]'))t.add('aegyo');return t};
-  const shown=k=>{const c=all[k].dataset.if;return !c||tags().has(c)};
+  const pigOnly=()=>{const s=[...document.querySelectorAll('#qMenu .opt.sel')];return s.length>0&&s.every(o=>/\bpig\b/.test(o.dataset.t||''))};
+  const shown=k=>{const c=all[k].dataset.if;if(all[k].dataset.hide==='pigonly'&&pigOnly())return false;return !c||tags().has(c)};
   const vis=()=>all.map((x,k)=>k).filter(k=>k>0&&k<=LAST&&shown(k));
   const src=(()=>{try{return sessionStorage.getItem('cc_src')||new URLSearchParams(location.search).get('utm_source')||''}catch(e){return ''}})();
   function valid(){
